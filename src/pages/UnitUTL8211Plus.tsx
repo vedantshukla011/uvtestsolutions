@@ -148,6 +148,13 @@ const UnitUTL8211Plus = () => {
                   synchronous ADC sampling, 5 kHz dynamic testing and RS232 SCPI control make it a compact, lab-grade
                   load for power supply, adapter, battery and LED driver testing.
                 </p>
+                <div className="rounded-xl border border-accent/30 bg-accent/5 p-4 mb-6">
+                  <p className="text-sm font-medium text-muted-foreground">Offer Price</p>
+                  <p className="text-2xl font-bold text-foreground">
+                    ₹19,500 <span className="text-base font-semibold">+ 18% GST</span>
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-1">Reach out for the best value offer.</p>
+                </div>
                 <div className="flex flex-wrap gap-3">
                   <Button
                     size="lg"
