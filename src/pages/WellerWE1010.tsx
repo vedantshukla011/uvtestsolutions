@@ -8,7 +8,7 @@ import { useQuoteCart } from "@/contexts/QuoteCartContext";
 import productImage from "@/assets/products/weller-we1010.png";
 
 const PRODUCT_NAME = "Weller WE 1010 70W Digital Soldering Station (WEP 70 + PH 70)";
-const PRICE_DISPLAY = "₹15,500 + GST";
+const PRICE_DISPLAY = "₹14,000 + GST";
 
 const specs = [
   { label: "Model", value: "WE 1010 (WE Line)" },
@@ -53,7 +53,7 @@ const WellerWE1010 = () => {
       "@type": "Offer",
       availability: "https://schema.org/InStock",
       priceCurrency: "INR",
-      price: "15500",
+      price: "14000",
       url: "https://www.uvtestsolutions.com/products/weller-we1010",
       seller: { "@type": "Organization", name: "UV Test Solutions" },
     },
@@ -73,7 +73,7 @@ const WellerWE1010 = () => {
     <div className="min-h-screen bg-background">
       <SEO
         title="Weller WE 1010 70W Digital Soldering Station (ESD Safe, WEP 70 + PH 70) — Buy in India | UV Test Solutions"
-        description="Buy the Weller WE 1010 70W ESD safe digital soldering station with WEP 70 iron & PH 70 safety rest at ₹15,500 + GST. Best professional benchtop soldering station for electronics repair, SMT & through-hole assembly. Digital LCD, 100–450°C, Weller ET tips, UL & CE certified. Authorised Weller dealer in India."
+        description="Buy the Weller WE 1010 70W ESD safe digital soldering station with WEP 70 iron & PH 70 safety rest at ₹14,000 + GST — lowest price till date, limited time offer. Digital LCD, 100–450°C, Weller ET tips, UL & CE certified. Authorised Weller dealer in India."
         canonical="/products/weller-we1010"
         type="product"
         keywords="Weller WE 1010, Weller WE1010 price India, WEP 70 soldering iron, PH 70 safety rest, 70W digital soldering station, ESD safe soldering station, professional benchtop soldering station, Weller ET tips, Weller WE Line India, best soldering station for electronics, SMT soldering station, through hole soldering, industrial soldering station, Weller soldering station price, electronics repair soldering station, Weller authorised dealer India, UL CE certified soldering station, digital LCD soldering station, heat resistant silicon cable soldering, production soldering station India, UV Test Solutions Weller"
@@ -103,7 +103,7 @@ const WellerWE1010 = () => {
                 </p>
                 <div className="inline-flex items-baseline gap-2 px-4 py-2 rounded-lg bg-primary/10 text-primary mb-6">
                   <span className="text-2xl font-bold">{PRICE_DISPLAY}</span>
-                  <span className="text-sm text-muted-foreground">(MRP, taxes extra)</span>
+                  <span className="text-sm text-muted-foreground">Lowest price till date — limited time offer</span>
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <Button size="lg" onClick={() => toggleItem(PRODUCT_NAME)} variant={inCart ? "secondary" : "default"} className="gap-2">
@@ -153,7 +153,7 @@ const WellerWE1010 = () => {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl text-center">
             <h2 className="text-3xl font-bold mb-3">Buy Weller WE 1010 70W ESD Safe Digital Soldering Station in India</h2>
             <p className="text-muted-foreground mb-6">
-              Best price for the Weller WE 1010 professional benchtop soldering station at <strong>{PRICE_DISPLAY}</strong>. Add to your quote cart or contact our team for bulk pricing, ET tip selection and shipping across India. Authorised Weller dealer — genuine product with warranty.
+              Lowest price till date: <strong>{PRICE_DISPLAY}</strong> for the Weller WE 1010 professional benchtop soldering station. Limited time offer. Add it to your quote cart or contact our team for bulk pricing, ET tip selection and shipping across India. Authorised Weller dealer — genuine product with warranty.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Button size="lg" onClick={() => toggleItem(PRODUCT_NAME)} variant={inCart ? "secondary" : "default"} className="gap-2">
