@@ -10,10 +10,10 @@ const Brands = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Test & Measurement Brands in India — Authorized Distributor | UV Test Solutions"
-        description="Authorized Indian distributor of Fluke, Keysight, Tektronix, Yokogawa, Mitutoyo, Siglent, RIGOL, ITECH, Weller, HAKKO, Metrel and more — genuine instruments with warranty and calibration support."
+        title="Test & Measurement Brands in India | UV Test Solutions"
+        description="Explore Extech, Fluke, Keysight, Tektronix and more in India. Find test and measurement instruments and request current pricing from UV Test Solutions."
         canonical="/brands"
-        keywords="test and measurement brands India, Fluke distributor India, Keysight India, Tektronix India, Yokogawa India, Weller India, Metrel India, HAKKO India, RIGOL India, SIGLENT India, Mitutoyo India, ITECH India, UNI-T India, authorized distributor test equipment India"
+        keywords="test and measurement brands India, Extech India, Extech instruments India, Extech meter price India, Extech multimeter, Extech clamp meter, Fluke India, Keysight India, Tektronix India, Yokogawa India, Weller India, Metrel India, HAKKO India, RIGOL India, SIGLENT India, Mitutoyo India, ITECH India, UNI-T India, test equipment supplier India"
         jsonLd={getBrandsIndexJsonLd(brands)}
       />
       <Header />
@@ -36,20 +36,19 @@ const Brands = () => {
               Our Brand Portfolio
             </div>
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Test &amp; Measurement Brands We Distribute Across India
+              Test &amp; Measurement Brands Available Across India
             </h1>
             <p className="text-lg text-muted-foreground mb-4">
-              UV Test Solutions is an Indian partner for {brands.length} leading test
-              &amp; measurement manufacturers — covering oscilloscopes, digital multimeters,
+              UV Test Solutions helps Indian buyers source instruments from {brands.length} leading test
+              &amp; measurement brands — covering oscilloscopes, digital multimeters,
               DC power supplies and electronic loads, spectrum and power analyzers, precision
               metrology, environmental measurement, soldering and rework, and EMC/safety test.
             </p>
             <p className="text-muted-foreground">
-              Every brand page below lists the manufacturer's product range, bestselling models
-              and indicative Indian pricing, so you can compare specifications and request a
-              quote in one place. We supply pan-India to R&amp;D labs, EV and power-electronics
+              Explore brand ranges, product categories and models where available, then request
+              current Indian pricing and application support. We supply pan-India to R&amp;D labs, EV and power-electronics
               manufacturers, universities, electrical contractors and calibration labs — with
-              genuine warranty, calibration and after-sales service.
+              warranty, calibration and after-sales service where applicable.
             </p>
           </div>
 
@@ -59,10 +58,10 @@ const Brands = () => {
               <li key={b.slug}>
                 <Link
                   to={`/brands/${b.slug}`}
-                  title={`${b.name} — distributor in India`}
+                  title={`${b.name} — ${b.authorisedDistributor ? "authorized distributor" : "available"} in India`}
                   className="group h-full bg-card border border-border rounded-lg p-6 hover:border-primary hover:shadow-lg transition-all flex flex-col"
                 >
-                  <div className={`h-20 flex items-center justify-center mb-4 rounded ${b.slug === "wocen" ? "bg-primary" : "bg-muted/30"}`}>
+                  <div className={`h-20 flex items-center justify-center mb-4 rounded ${b.slug === "wocen" || b.slug === "extech" ? "bg-primary" : "bg-muted/30"}`}>
                     <img
                       src={b.logo}
                       alt={`${b.name} logo — ${b.specialty} supplied in India by UV Test Solutions`}

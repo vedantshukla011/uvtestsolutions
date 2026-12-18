@@ -18,6 +18,11 @@ const shortName = (brand: Brand) => brand.name.split(" ")[0];
  * (high-impression / low-CTR and page-2 rankings get hand-written snippets).
  */
 const brandSeoOverrides: Record<string, { title: string; description: string }> = {
+  extech: {
+    title: "Extech Instruments India — Meters, Testers & Inspection Tools | UV Test Solutions",
+    description:
+      "Extech meters, testers, HVAC and environmental instruments, and inspection cameras in India. Contact UV Test Solutions for availability, pricing and support.",
+  },
   wocen: {
     title: "Wocen Power Supplies India | Authorised Distributor — UV Test Solutions",
     description:
@@ -111,7 +116,7 @@ export const brandKeywords = (brand: Brand) => {
     `${s} price in India`,
     `buy ${s} online India`,
     `${s} supplier Delhi NCR`,
-    `${s} authorized distributor`,
+    ...(brand.authorisedDistributor ? [`${s} authorized distributor`] : [`${s} supplier India`]),
     brand.specialty,
   ];
   const cats = (brand.categories ?? []).map((c) => `${s} ${c.title.toLowerCase()} price`);

@@ -67,17 +67,22 @@ const BrandDetail = () => {
             <div className="grid md:grid-cols-[1fr_auto] gap-8 items-center">
               <div>
                 <div className="text-xs font-mono tracking-widest uppercase text-accent mb-4">
-                  ── Authorized Distributor — India
+                  ── {brand.authorisedDistributor ? "Authorized Distributor" : "Brand Portfolio"} — India
                 </div>
                 <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
-                  {brand.slug === "wocen" ? "Wocen Power Supplies — Authorised Distributor in India" : `${short} in India — Authorized Distributor & Price List`}
+                  {brand.slug === "wocen"
+                    ? "Wocen Power Supplies — Authorised Distributor in India"
+                    : brand.authorisedDistributor
+                      ? `${short} in India — Authorized Distributor & Price List`
+                      : `${short} Instruments in India — Product Range & Pricing`}
                 </h1>
                 <p className="text-lg md:text-xl text-primary-foreground/85 max-w-2xl mb-4">
                   {brand.tagline}
                 </p>
                 <p className="text-primary-foreground/80 max-w-2xl mb-8">
-                  Buy genuine {brand.name} {brand.specialty.toLowerCase()} in India from UV Test
-                  Solutions — pan-India supply with warranty, calibration and application support.
+                  {brand.authorisedDistributor
+                    ? `Buy genuine ${brand.name} ${brand.specialty.toLowerCase()} in India from UV Test Solutions — pan-India supply with warranty, calibration and application support.`
+                    : `Explore ${brand.name} ${brand.specialty.toLowerCase()} for the Indian market. Contact UV Test Solutions for model availability, current pricing and application support.`}
                 </p>
                 <div className="flex flex-wrap gap-6 md:gap-10">
                   <MetaItem label="Origin" value={brand.origin} />
@@ -128,14 +133,16 @@ const BrandDetail = () => {
         <section className="py-12 border-t border-border">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl font-semibold mb-3">
-              Buying {short} in India — price, warranty and support
+              {brand.authorisedDistributor
+                ? `Buying ${short} in India — price, warranty and support`
+                : `${short} in India — product range, pricing & support`}
             </h2>
             <p className="text-muted-foreground max-w-3xl mb-6 leading-relaxed">
-              UV Test Solutions supplies {brand.name} {brand.specialty.toLowerCase()} to customers
-              in Delhi NCR, Noida, Gurugram, Bengaluru, Pune, Chennai, Hyderabad and Ahmedabad —
-              with GST invoicing, manufacturer warranty, NABL-traceable calibration on request and
-              on-site application support. Share your model number or application and we will send
-              you a {short} quote with current pricing and lead time.
+              UV Test Solutions supports customers sourcing {brand.name} {brand.specialty.toLowerCase()} in
+              Delhi NCR, Noida, Gurugram, Bengaluru, Pune, Chennai, Hyderabad and Ahmedabad. We can
+              help with model selection, current pricing, GST invoicing and application support
+              {brand.authorisedDistributor ? ", with manufacturer warranty and NABL-traceable calibration available on request" : ""}.
+              Share your model number or application to request a {short} quote and lead time.
             </p>
             {brand.slug === "micsig" && (
               <div className="mb-6">

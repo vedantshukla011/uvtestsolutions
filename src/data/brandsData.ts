@@ -38,6 +38,7 @@ import flirE76 from "@/assets/products/flir/e76.png.asset.json";
 import flirE8pro from "@/assets/products/flir/e8pro.png.asset.json";
 
 const hostedWocenAsset = (url: string) => new URL(url, "https://uvtestsolutions.lovable.app").href;
+const extechLogo = "https://www.extech.com/globalassets/extech-logo-white.svg?quality=80&width=962";
 
 export interface BrandCategory {
   title: string;
@@ -1018,6 +1019,31 @@ export const brands: Brand[] = [
       { id: "HB Series", title: "Bidirectional Programmable DC Power Supply", desc: "A compact 3U source-and-load platform with up to 30 kW per unit. Parallel expansion supports higher-power test requirements for batteries and other DC devices.", tags: ["3U chassis", "Up to 30 kW", "Parallel expansion"], image: hostedWocenAsset(wocenHb.url) },
       { id: "EVWB", title: "EV Powertrain Bidirectional DC Test Supply", desc: "Designed for electric-motor and powertrain testing. The series covers 24–1200 V and power configurations up to 600 kW, with source-and-sink operation for electric-drive validation.", tags: ["EV powertrain", "24–1200 V", "Up to 600 kW"] },
       { id: "MP Series", title: "Programmable DC Test Power Supply", desc: "A programmable DC test source in a 3U chassis, offering automatic wide-range output and fast dynamic response for device testing and laboratory applications.", tags: ["Programmable DC", "3U chassis", "Wide-range output"] },
+    ],
+  },
+  {
+    slug: "extech",
+    name: "Extech",
+    logo: extechLogo,
+    tagline: "Portable test, measurement and inspection tools for electrical, HVAC, environmental, laboratory and maintenance work.",
+    origin: "United States",
+    founded: "1971",
+    specialty: "Portable test, measurement & inspection instruments",
+    parent: "Teledyne FLIR",
+    popularIn: "Electrical, HVAC/R, environmental monitoring, laboratory testing and field maintenance",
+    knownFor: "Handheld meters and testers for professional measurement and troubleshooting",
+    about: [
+      "Extech Instruments has focused on test and measurement tools for professionals and tradespeople since 1971. The brand serves electrical, mechanical, maintenance, safety and environmental applications with portable meters, testers and inspection equipment.",
+      "Extech became part of Teledyne FLIR in 2007. Its range includes multimeters, clamp meters, electrical testers and calibrators, dataloggers, borescopes, airflow and air-quality meters, temperature and humidity instruments, sound and light meters, moisture meters, and water-quality tools.",
+      "UV Test Solutions helps customers in India identify suitable Extech instruments for electrical testing, HVAC/R service, environmental measurement, laboratory work and field maintenance. Contact us for model availability, current pricing and application support.",
+    ],
+    categories: [
+      { title: "Multimeters & Electrical Testers", desc: "Handheld multimeters, clamp meters, circuit testers and electrical test tools for installation, service and troubleshooting." },
+      { title: "HVAC & Air Quality Meters", desc: "Airflow, air-quality, gas, pressure, temperature and humidity instruments for HVAC/R and building service." },
+      { title: "Environmental & Laboratory Meters", desc: "Sound, light, moisture, water-quality and other portable meters for environmental monitoring and lab work." },
+      { title: "Inspection Cameras & Borescopes", desc: "Videoscopes and inspection cameras for viewing difficult-to-reach equipment and spaces." },
+      { title: "Calibrators, Testers & Dataloggers", desc: "Portable calibration, electrical testing and data-logging tools for measurement workflows." },
+      { title: "Mechanical Maintenance Tools", desc: "Vibration meters, tachometers, force gauges and related instruments for maintenance diagnostics." },
     ],
   },
   {
