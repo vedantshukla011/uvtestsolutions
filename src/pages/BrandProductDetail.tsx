@@ -1,0 +1,92 @@
+import { Link, Navigate, useParams } from "react-router-dom";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
+import { Button } from "@/components/ui/button";
+import { getBrandBySlug } from "@/data/brandsData";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+
+const BrandProductDetail = () => {
+  const { brandSlug, productSlug } = useParams<{ brandSlug: string; productSlug: string }>();
+  const brand = brandSlug ? getBrandBySlug(brandSlug) : undefined;
+  const product = brand?.products?.find((item) => item.slug === productSlug);
+
+  if (!brand || !product || !product.slug) return <Navigate to={brand ? `/brands/${brand.slug}` : "/brands"} replace />;
+
+  const canonical = `/brands/${brand.slug}/products/${product.slug}`;
+  const title = product.name ?? `${brand.name} ${product.model} ${product.category}`;
+  const description = `${product.description} View the ${brand.name} ${product.model} price in India and request a quote from UV Test Solutions.`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: title,
+      description: product.description,
+      image: product.image,
+      sku: product.stockNumber ?? product.model,
+      mpn: product.model,
+      category: product.category,
+      brand: { "@type": "Brand", name: brand.name },
+      offers: {
+        "@type": "Offer",
+        url: `https://www.uvtestsolutions.com${canonical}`,
+        price: product.priceInr,
+        priceCurrency: "INR",
+        itemCondition: "https://schema.org/NewCondition",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://www.uvtestsolutions.com/" },
+        { "@type": "ListItem", position: 2, name: "Brands", item: "https://www.uvtestsolutions.com/brands" },
+        { "@type": "ListItem", position: 3, name: brand.name, item: `https://www.uvtestsolutions.com/brands/${brand.slug}` },
+        { "@type": "ListItem", position: 4, name: product.model, item: `https://www.uvtestsolutions.com${canonical}` },
+      ],
+    },
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col bg-background">
+      <SEO title={`${title} Price in India`} description={description} canonical={canonical} type="product" image={product.image} keywords={`${brand.name} ${product.model}, ${product.model} price India, ${product.name}, ${product.category}`} jsonLd={jsonLd} />
+      <Header />
+      <main className="flex-1 pt-24 pb-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            <Link to="/" className="hover:text-primary">Home</Link><span aria-hidden="true">/</span>
+            <Link to="/brands" className="hover:text-primary">Brands</Link><span aria-hidden="true">/</span>
+            <Link to={`/brands/${brand.slug}`} className="hover:text-primary">{brand.name}</Link><span aria-hidden="true">/</span>
+            <span className="text-foreground" aria-current="page">{product.model}</span>
+          </nav>
+          <Link to={`/brands/${brand.slug}`} className="mb-8 inline-flex items-center gap-2 text-sm text-primary hover:underline">
+            <ArrowLeft className="h-4 w-4" /> All {brand.name} products
+          </Link>
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
+            <div className="flex min-h-[320px] items-center justify-center rounded-xl border border-border bg-white p-8">
+              <img src={product.image} alt={`${title} original product image`} width={700} height={500} className="max-h-[460px] max-w-full object-contain" />
+            </div>
+            <section>
+              <p className="mb-2 text-sm font-medium uppercase tracking-widest text-muted-foreground">{product.category}</p>
+              <h1 className="mb-4 text-3xl font-bold md:text-4xl">{title}</h1>
+              <p className="mb-6 font-mono text-sm text-muted-foreground">Model: {product.model}{product.stockNumber ? ` · RS stock no. ${product.stockNumber}` : ""}</p>
+              <p className="mb-8 leading-relaxed text-foreground/80">{product.description}</p>
+              <div className="mb-6 rounded-lg border border-border bg-card p-5">
+                <p className="text-xs uppercase tracking-widest text-muted-foreground">RS India listed price · Excl. GST</p>
+                <p className="mt-1 text-3xl font-bold text-primary">₹{product.priceInr.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                <p className="mt-2 text-xs text-muted-foreground">Reference price captured from RS India on 19 December 2026. Confirm current price, GST and availability when requesting a quote.</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Button asChild><Link to="/contact">Request a quote</Link></Button>
+                {product.sourceUrl && <Button asChild variant="outline"><a href={product.sourceUrl} target="_blank" rel="noopener noreferrer">View RS listing <ExternalLink className="ml-2 h-4 w-4" /></a></Button>}
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default BrandProductDetail;

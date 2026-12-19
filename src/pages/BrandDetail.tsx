@@ -298,6 +298,7 @@ const BrandDetail = () => {
                         {p.category}
                       </div>
                       <h3 className="font-semibold text-base mb-1">{p.model}</h3>
+                      {p.name && <p className="text-xs text-muted-foreground mb-2">{p.name}</p>}
                       <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
                         {p.description}
                       </p>
@@ -313,9 +314,12 @@ const BrandDetail = () => {
                             ₹{p.priceInr.toLocaleString("en-IN")}
                           </div>
                         </div>
-                        <Button asChild size="sm" variant="outline">
-                          <Link to="/contact">Quote</Link>
-                        </Button>
+                        <div className="flex gap-2">
+                          {p.slug && <Button asChild size="sm" variant="outline"><Link to={`/brands/${brand.slug}/products/${p.slug}`}>Details</Link></Button>}
+                          <Button asChild size="sm" variant={p.slug ? "default" : "outline"}>
+                            <Link to="/contact">Quote</Link>
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   </div>

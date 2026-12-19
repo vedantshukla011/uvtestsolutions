@@ -30,6 +30,7 @@ import MicsigDifferentialProbes from "./pages/MicsigDifferentialProbes";
 import MicsigCurrentProbes from "./pages/MicsigCurrentProbes";
 import Brands from "./pages/Brands";
 import BrandDetail from "./pages/BrandDetail";
+import BrandProductDetail from "./pages/BrandProductDetail";
 
 
 
@@ -70,6 +71,7 @@ const App = () => (
             <Route path="/products/micsig-high-voltage-differential-probe" element={<MicsigDifferentialProbes />} />
             <Route path="/products/micsig-acdc-current-probe" element={<MicsigCurrentProbes />} />
             <Route path="/brands" element={<Brands />} />
+            <Route path="/brands/:brandSlug/products/:productSlug" element={<BrandProductDetail />} />
             <Route path="/brands/:slug" element={<BrandDetail />} />
             
             

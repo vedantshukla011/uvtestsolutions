@@ -36,6 +36,7 @@ import flirC5 from "@/assets/products/flir/c5.png.asset.json";
 import flirTg165x from "@/assets/products/flir/tg165x.png.asset.json";
 import flirE76 from "@/assets/products/flir/e76.png.asset.json";
 import flirE8pro from "@/assets/products/flir/e8pro.png.asset.json";
+import { extechProducts } from "./extechProducts";
 
 const hostedWocenAsset = (url: string) => new URL(url, "https://uvtestsolutions.lovable.app").href;
 const extechLogo = "https://www.extech.com/globalassets/extech-logo-white.svg?quality=80&width=962";
@@ -53,10 +54,14 @@ export interface BrandModel {
 }
 export interface BrandProduct {
   model: string;
+  name?: string;
   category: string;
   description: string;
   priceInr: number;
   image: string;
+  slug?: string;
+  sourceUrl?: string;
+  stockNumber?: string;
 }
 export interface Brand {
   slug: string;
@@ -1045,6 +1050,7 @@ export const brands: Brand[] = [
       { title: "Calibrators, Testers & Dataloggers", desc: "Portable calibration, electrical testing and data-logging tools for measurement workflows." },
       { title: "Mechanical Maintenance Tools", desc: "Vibration meters, tachometers, force gauges and related instruments for maintenance diagnostics." },
     ],
+    products: extechProducts,
   },
   {
     slug: "flir",
