@@ -61,8 +61,6 @@ export interface BrandProduct {
   priceInr: number;
   image: string;
   slug?: string;
-  sourceUrl?: string;
-  stockNumber?: string;
 }
 export interface Brand {
   slug: string;

@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { getBrandBySlug } from "@/data/brandsData";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 const BrandProductDetail = () => {
   const { brandSlug, productSlug } = useParams<{ brandSlug: string; productSlug: string }>();
@@ -23,7 +23,7 @@ const BrandProductDetail = () => {
       name: title,
       description: product.description,
       image: product.image,
-      sku: product.stockNumber ?? product.model,
+      sku: product.model,
       mpn: product.model,
       category: product.category,
       brand: { "@type": "Brand", name: brand.name },
@@ -69,16 +69,15 @@ const BrandProductDetail = () => {
             <section>
               <p className="mb-2 text-sm font-medium uppercase tracking-widest text-muted-foreground">{product.category}</p>
               <h1 className="mb-4 text-3xl font-bold md:text-4xl">{title}</h1>
-              <p className="mb-6 font-mono text-sm text-muted-foreground">Model: {product.model}{product.stockNumber ? ` · RS stock no. ${product.stockNumber}` : ""}</p>
+              <p className="mb-6 font-mono text-sm text-muted-foreground">Model: {product.model}</p>
               <p className="mb-8 leading-relaxed text-foreground/80">{product.description}</p>
               <div className="mb-6 rounded-lg border border-border bg-card p-5">
-                <p className="text-xs uppercase tracking-widest text-muted-foreground">RS India listed price · Excl. GST</p>
+                <p className="text-xs uppercase tracking-widest text-muted-foreground">Indicative price · Excl. GST</p>
                 <p className="mt-1 text-3xl font-bold text-primary">₹{product.priceInr.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-                <p className="mt-2 text-xs text-muted-foreground">Reference price captured from RS India on 19 December 2026. Confirm current price, GST and availability when requesting a quote.</p>
+                <p className="mt-2 text-xs text-muted-foreground">Price is indicative and subject to confirmation. GST and availability will be confirmed with your quote.</p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <Button asChild><Link to="/contact">Request a quote</Link></Button>
-                {product.sourceUrl && <Button asChild variant="outline"><a href={product.sourceUrl} target="_blank" rel="noopener noreferrer">View RS listing <ExternalLink className="ml-2 h-4 w-4" /></a></Button>}
               </div>
             </section>
           </div>
