@@ -285,12 +285,12 @@ const BrandDetail = () => {
                     key={p.model}
                     className="bg-card border border-border rounded-lg overflow-hidden flex flex-col hover:border-primary hover:shadow-md transition-all"
                   >
-                    <div className="h-40 bg-white flex items-center justify-center p-3 border-b border-border">
+                    <div className={`h-40 bg-white flex items-center justify-center border-b border-border ${brand.slug === "tektronix" ? "p-0" : "p-3"}`}>
                       <img
                         src={p.image}
                         alt={`${brand.name} ${p.model} — ${p.description}`}
                         loading="lazy"
-                        className="max-h-full max-w-full object-contain"
+                        className={brand.slug === "tektronix" ? "h-full w-full object-cover" : "max-h-full max-w-full object-contain"}
                       />
                     </div>
                     <div className="p-4 flex flex-col flex-1">

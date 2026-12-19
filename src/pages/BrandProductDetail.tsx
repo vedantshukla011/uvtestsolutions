@@ -63,8 +63,8 @@ const BrandProductDetail = () => {
             <ArrowLeft className="h-4 w-4" /> All {brand.name} products
           </Link>
           <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
-            <div className="flex min-h-[320px] items-center justify-center rounded-xl border border-border bg-white p-8">
-              <img src={product.image} alt={`${title} original product image`} width={700} height={500} className="max-h-[460px] max-w-full object-contain" />
+            <div className={`flex min-h-[320px] items-center justify-center rounded-xl border border-border bg-white ${brand.slug === "tektronix" ? "h-[420px] overflow-hidden p-0" : "p-8"}`}>
+              <img src={product.image} alt={`${title} product image`} width={700} height={700} className={brand.slug === "tektronix" ? "h-full w-full object-cover" : "max-h-[460px] max-w-full object-contain"} />
             </div>
             <section>
               <p className="mb-2 text-sm font-medium uppercase tracking-widest text-muted-foreground">{product.category}</p>
