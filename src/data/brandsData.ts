@@ -37,6 +37,7 @@ import flirTg165x from "@/assets/products/flir/tg165x.png.asset.json";
 import flirE76 from "@/assets/products/flir/e76.png.asset.json";
 import flirE8pro from "@/assets/products/flir/e8pro.png.asset.json";
 import { extechProducts } from "./extechProducts";
+import { tektronixDpoProducts } from "./tektronixDpoProducts";
 
 const hostedWocenAsset = (url: string) => new URL(url, "https://uvtestsolutions.lovable.app").href;
 const extechLogo = "https://www.extech.com/globalassets/extech-logo-white.svg?quality=80&width=962";
@@ -197,6 +198,7 @@ export const brands: Brand[] = [
       "UV Test Solutions supplies Tektronix bench and portable oscilloscopes, arbitrary function generators and probes across India.",
     ],
     categories: [
+      { title: "1 Series DPO Oscilloscopes", desc: "Tektronix 12-bit 1 Series DPO models in 50, 70 and 100 MHz configurations, with optional built-in arbitrary function generator." },
       { title: "Basic Oscilloscopes", desc: "TBS1000/2000 series entry-level bench scopes." },
       { title: "Mixed Signal Scopes", desc: "MSO/MDO 2/3/4/5/6 Series for embedded debug." },
       { title: "Arbitrary Function Generators", desc: "AFG31000 series with 14-bit resolution." },
@@ -210,6 +212,7 @@ export const brands: Brand[] = [
       { id: "AFG31052", title: "Arbitrary Function Generator", desc: "50 MHz 2-channel AFG with capacitive touchscreen and InstaView.", tags: ["50 MHz", "2 channel", "Touchscreen"] },
       { id: "DMM6500", title: "6½-Digit Bench DMM", desc: "Touchscreen bench multimeter with 15 measurement functions.", tags: ["6½ digit", "Touchscreen", "Graphing"] },
     ],
+    products: tektronixDpoProducts,
   },
   {
     slug: "keithley",
