@@ -277,7 +277,7 @@ const BrandDetail = () => {
                 count={`${brand.products.length} PRODUCTS`}
               />
               <p className="text-sm text-muted-foreground mb-6 -mt-2">
-                Prices are indicative in INR (ex-works, exclusive of GST). {brand.slug === "micsig" ? "Micsig probes are in stock within 2–4 weeks. Contact us for a confirmed quote and delivery date." : "Contact us for the latest quote, applicable discounts and lead time."}
+                {brand.slug === "tektronix" ? "Official Tektronix U.S. list prices are shown in USD; configured package pricing, local taxes and final delivery are confirmed by quote. Stock shown is available for next-day delivery." : `Prices are indicative in INR (ex-works, exclusive of GST). ${brand.slug === "micsig" ? "Micsig probes are in stock within 2–4 weeks. Contact us for a confirmed quote and delivery date." : "Contact us for the latest quote, applicable discounts and lead time."}`}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {brand.products.map((p) => (
@@ -305,13 +305,18 @@ const BrandDetail = () => {
                       {brand.slug === "micsig" && (
                         <p className="text-xs font-medium text-primary mb-3">In stock within 2–4 weeks</p>
                       )}
+                      {brand.slug === "tektronix" && p.stockQty !== undefined && (
+                        <p className="text-xs font-medium text-primary mb-3">{p.stockQty} in stock · Available for next-day delivery</p>
+                      )}
                       <div className="flex items-center justify-between border-t border-border pt-3">
                         <div>
                           <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                            Price (Excl. GST)
+                            {brand.slug === "tektronix" ? "Official list price (USD)" : "Price (Excl. GST)"}
                           </div>
                           <div className="text-base font-bold text-primary">
-                            ₹{p.priceInr.toLocaleString("en-IN")}
+                            {p.priceCurrency === "USD" && p.price !== undefined
+                              ? `US $${p.price.toLocaleString("en-US")}`
+                              : `₹${(p.priceInr ?? 0).toLocaleString("en-IN")}`}
                           </div>
                         </div>
                         <div className="flex gap-2">

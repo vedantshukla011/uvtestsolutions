@@ -30,8 +30,7 @@ const BrandProductDetail = () => {
       offers: {
         "@type": "Offer",
         url: `https://www.uvtestsolutions.com${canonical}`,
-        price: product.priceInr,
-        priceCurrency: "INR",
+        ...(product.price !== undefined ? { price: product.price, priceCurrency: product.priceCurrency ?? "INR" } : { price: product.priceInr, priceCurrency: "INR" }),
         itemCondition: "https://schema.org/NewCondition",
       },
     },
@@ -72,10 +71,14 @@ const BrandProductDetail = () => {
               <p className="mb-6 font-mono text-sm text-muted-foreground">Model: {product.model}</p>
               <p className="mb-8 leading-relaxed text-foreground/80">{product.description}</p>
               <div className="mb-6 rounded-lg border border-border bg-card p-5">
-                <p className="text-xs uppercase tracking-widest text-muted-foreground">Indicative price · Excl. GST</p>
-                <p className="mt-1 text-3xl font-bold text-primary">₹{product.priceInr.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-                <p className="mt-2 text-xs text-muted-foreground">Price is indicative and subject to confirmation. GST and availability will be confirmed with your quote.</p>
+                <p className="text-xs uppercase tracking-widest text-muted-foreground">{product.priceCurrency === "USD" ? "Official Tektronix U.S. list price" : "Indicative price · Excl. GST"}</p>
+                <p className="mt-1 text-3xl font-bold text-primary">{product.priceCurrency === "USD" && product.price !== undefined ? `US $${product.price.toLocaleString("en-US")}` : `₹${(product.priceInr ?? 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}</p>
+                {product.priceNote && <p className="mt-2 text-xs text-muted-foreground">{product.priceNote}</p>}
+                {product.stockQty !== undefined && <p className="mt-3 font-semibold text-primary">{product.stockQty} in stock · Available for next-day delivery</p>}
+                <p className="mt-2 text-xs text-muted-foreground">{product.priceCurrency === "USD" ? "U.S. list price reference. Contact us for the final India quote, applicable taxes and confirmed delivery." : "Price is indicative and subject to confirmation. GST and availability will be confirmed with your quote."}</p>
               </div>
+              {product.datasheetUrl && <p className="mb-6"><a className="font-medium text-primary underline underline-offset-4" href={product.datasheetUrl} target="_blank" rel="noreferrer">Download official product datasheet (PDF)</a></p>}
+              {product.officialPriceUrl && <p className="mb-6 text-sm text-muted-foreground">Official source: <a className="text-primary underline underline-offset-4" href={product.officialPriceUrl} target="_blank" rel="noreferrer">Tektronix product pricing and specifications</a></p>}
               <div className="flex flex-wrap gap-3">
                 <Button asChild><Link to="/contact">Request a quote</Link></Button>
               </div>

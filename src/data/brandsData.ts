@@ -58,7 +58,13 @@ export interface BrandProduct {
   name?: string;
   category: string;
   description: string;
-  priceInr: number;
+  priceInr?: number;
+  price?: number;
+  priceCurrency?: "INR" | "USD";
+  priceNote?: string;
+  stockQty?: number;
+  datasheetUrl?: string;
+  officialPriceUrl?: string;
   image: string;
   slug?: string;
 }
