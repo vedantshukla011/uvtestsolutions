@@ -232,7 +232,7 @@ export function getBrandDetailJsonLd(brand: Brand) {
           brand: { "@type": "Brand", name: brand.name },
           offers: {
             "@type": "Offer",
-            ...(p.price !== undefined ? { price: p.price, priceCurrency: p.priceCurrency ?? "INR" } : { price: p.priceInr, priceCurrency: "INR" }),
+            ...(p.price !== undefined ? { price: p.price, priceCurrency: p.priceCurrency ?? "INR" } : p.priceInr !== undefined ? { price: p.priceInr, priceCurrency: "INR" } : {}),
             ...(brand.slug === "extech" ? {} : { availability: brand.slug === "micsig" ? "https://schema.org/BackOrder" : "https://schema.org/InStock" }),
             itemCondition: "https://schema.org/NewCondition",
             url: p.slug ? `${BASE_URL}/brands/${brand.slug}/products/${p.slug}` : url,

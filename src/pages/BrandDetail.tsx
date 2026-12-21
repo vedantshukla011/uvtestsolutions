@@ -277,7 +277,7 @@ const BrandDetail = () => {
                 count={`${brand.products.length} PRODUCTS`}
               />
               <p className="text-sm text-muted-foreground mb-6 -mt-2">
-                {brand.slug === "tektronix" ? "Official Tektronix U.S. list prices are shown in USD; configured package pricing, local taxes and final delivery are confirmed by quote. Stock shown is available for next-day delivery." : `Prices are indicative in INR (ex-works, exclusive of GST). ${brand.slug === "micsig" ? "Micsig probes are in stock within 2–4 weeks. Contact us for a confirmed quote and delivery date." : "Contact us for the latest quote, applicable discounts and lead time."}`}
+                {brand.slug === "tektronix" ? "Tektronix’s public pages do not show India list prices for these configurations. Contact us for an India quote. Stock shown is available for next-day delivery." : `Prices are indicative in INR (ex-works, exclusive of GST). ${brand.slug === "micsig" ? "Micsig probes are in stock within 2–4 weeks. Contact us for a confirmed quote and delivery date." : "Contact us for the latest quote, applicable discounts and lead time."}`}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {brand.products.map((p) => (
@@ -311,13 +311,16 @@ const BrandDetail = () => {
                       <div className="flex items-center justify-between border-t border-border pt-3">
                         <div>
                           <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                            {brand.slug === "tektronix" ? "Official list price (USD)" : "Price (Excl. GST)"}
+                            {brand.slug === "tektronix" ? "India pricing" : "Price (Excl. GST)"}
                           </div>
                           <div className="text-base font-bold text-primary">
                             {p.priceCurrency === "USD" && p.price !== undefined
                               ? `US $${p.price.toLocaleString("en-US")}`
-                              : `₹${(p.priceInr ?? 0).toLocaleString("en-IN")}`}
+                              : p.priceInr !== undefined
+                                ? `₹${p.priceInr.toLocaleString("en-IN")}`
+                                : "Request India price"}
                           </div>
+                          {brand.slug === "tektronix" && <div className="mt-1 max-w-[170px] text-[10px] leading-snug text-muted-foreground">{p.priceNote}</div>}
                         </div>
                         <div className="flex gap-2">
                           {p.slug && <Button asChild size="sm" variant="outline"><Link to={`/brands/${brand.slug}/products/${p.slug}`}>Details</Link></Button>}
