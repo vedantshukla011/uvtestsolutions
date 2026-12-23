@@ -32,17 +32,6 @@ const rows: Array<[string, string, string, number, string]> = [
   ["GTS9881HP", "Fast-Charging Automated Test System", "Configurable production system combining fast-charge loads, power measurement and safety testing.", 22, "Automated Test Equipment"],
 ];
 
-export const hsiProducts: BrandProduct[] = rows.map(([model, name, description, page, category]) => ({
-  model,
-  slug: model.toLowerCase().replaceAll("×", "x"),
-  name,
-  category,
-  description,
-  image: `/images/hsi/catalog-page-${page}.jpg`,
-  priceNote: "Contact UV Test Solutions for configuration and pricing.",
-  technicalSpecs: technicalSpecs(model),
-}));
-
 type Spec = { label: string; value: string };
 const chargerProtocols = "QC 2.0/3.0/4.0; PD 3.0/3.1/3.2; PPS/AVS; PE 1.0/2.0; AFC/FCP/SCP; VOOC/SVOOC/VFCP/MiPPS";
 const baseCharger = (channels: string, power = "0–240 W", steps = "35 steps", files = "120 sets", protocols = chargerProtocols): Spec[] => [
@@ -165,3 +154,14 @@ function technicalSpecs(model: string): Spec[] {
   ];
   return [];
 }
+
+export const hsiProducts: BrandProduct[] = rows.map(([model, name, description, page, category]) => ({
+  model,
+  slug: model.toLowerCase().replaceAll("×", "x"),
+  name,
+  category,
+  description,
+  image: `/images/hsi/catalog-page-${page}.jpg`,
+  priceNote: "Contact UV Test Solutions for configuration and pricing.",
+  technicalSpecs: technicalSpecs(model),
+}));
