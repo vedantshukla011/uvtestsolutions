@@ -69,6 +69,7 @@ export interface BrandProduct {
   officialPriceUrl?: string;
   image: string;
   slug?: string;
+  technicalSpecs?: Array<{ label: string; value: string }>;
 }
 export interface Brand {
   slug: string;

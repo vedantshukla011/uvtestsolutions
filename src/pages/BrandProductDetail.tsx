@@ -70,6 +70,24 @@ const BrandProductDetail = () => {
               <h1 className="mb-4 text-3xl font-bold md:text-4xl">{title}</h1>
               <p className="mb-6 font-mono text-sm text-muted-foreground">Model: {product.model}</p>
               <p className="mb-8 leading-relaxed text-foreground/80">{product.description}</p>
+              {product.technicalSpecs && product.technicalSpecs.length > 0 && (
+                <section className="mb-8" aria-labelledby="technical-specifications-heading">
+                  <h2 id="technical-specifications-heading" className="mb-3 text-xl font-semibold">Technical specifications</h2>
+                  <div className="overflow-hidden rounded-lg border border-border">
+                    <table className="w-full border-collapse text-sm">
+                      <tbody>
+                        {product.technicalSpecs.map((spec) => (
+                          <tr key={spec.label} className="border-b border-border last:border-b-0 even:bg-muted/40">
+                            <th scope="row" className="w-[38%] px-3 py-2.5 text-left align-top font-medium text-muted-foreground sm:px-4">{spec.label}</th>
+                            <td className="px-3 py-2.5 leading-relaxed text-foreground sm:px-4">{spec.value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="mt-2 text-xs text-muted-foreground">Specifications are transcribed from the supplied HSI product catalogue. Confirm model configuration and final specifications with us before ordering.</p>
+                </section>
+              )}
               <div className="mb-6 rounded-lg border border-border bg-card p-5">
                 <p className="text-xs uppercase tracking-widest text-muted-foreground">{product.priceCurrency === "USD" ? "Official Tektronix U.S. list price" : brand.slug === "tektronix" ? "India pricing" : "Indicative price · Excl. GST"}</p>
                 <p className="mt-1 text-3xl font-bold text-primary">{product.priceCurrency === "USD" && product.price !== undefined ? `US $${product.price.toLocaleString("en-US")}` : product.priceInr !== undefined ? `₹${product.priceInr.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "Request India price"}</p>

@@ -40,4 +40,128 @@ export const hsiProducts: BrandProduct[] = rows.map(([model, name, description, 
   description,
   image: `/images/hsi/catalog-page-${page}.jpg`,
   priceNote: "Contact UV Test Solutions for configuration and pricing.",
+  technicalSpecs: technicalSpecs(model),
 }));
+
+type Spec = { label: string; value: string };
+const chargerProtocols = "QC 2.0/3.0/4.0; PD 3.0/3.1/3.2; PPS/AVS; PE 1.0/2.0; AFC/FCP/SCP; VOOC/SVOOC/VFCP/MiPPS";
+const baseCharger = (channels: string, power = "0–240 W", steps = "35 steps", files = "120 sets", protocols = chargerProtocols): Spec[] => [
+  { label: "Channels", value: channels },
+  { label: "Supported protocols", value: protocols },
+  { label: "Load range", value: `0–60 V · 0–10 A · ${power}` },
+  { label: "Load modes", value: "CC / CV" },
+  { label: "Voltage accuracy / resolution", value: "±0.1% FS · 1 mV" },
+  { label: "Current accuracy / resolution", value: "±0.05% FS · 1 mA" },
+  { label: "Ripple peak accuracy", value: "20 mV (0–3 V range)" },
+  { label: "Test program capacity", value: `${steps} · ${files}` },
+  { label: "Power input", value: "98–132 VAC or 195–264 VAC · 47–63 Hz" },
+  { label: "Core functions", value: "Protocol detection, ripple, OCP, PDO/VDM, D+/D− and CC cable forward/reverse, pass/fail" },
+  { label: "Triggering", value: "Plug-and-test; external trigger (model/option dependent)" },
+];
+
+const bidirectional = (channels: string, supply: string, steps: string, files: string): Spec[] => [
+  { label: "Channels", value: channels },
+  { label: "Load protocols", value: chargerProtocols },
+  { label: "Load range", value: "0–60 V · 0–10 A · 0–240 W" },
+  { label: "Bidirectional supply range", value: supply },
+  { label: "Load modes", value: "CC / CV" },
+  { label: "Accuracy", value: "Voltage ±0.1% FS · current ±0.05% FS" },
+  { label: "Resolution", value: "Voltage 1 mV · current 1 mA" },
+  { label: "Test program capacity", value: `${steps} · ${files}` },
+  { label: "Core functions", value: "Charging/discharging, protocol detection, ripple, OCP, PDO, E-Marker and pass/fail" },
+];
+
+function technicalSpecs(model: string): Spec[] {
+  if (model === "GTI6024H") return [
+    ...baseCharger("1 × 2", "0–240 W"),
+    { label: "Display", value: "7-inch TFT colour touchscreen · 800 × 480" },
+    { label: "Power consumption", value: "25 VA" },
+    { label: "Dimensions / weight", value: "310 × 275 × 135 mm · approx. 3.6 kg" },
+  ];
+  if (/^GTI6026/.test(model)) return [
+    ...baseCharger("1", "0–65 W", "14 steps", "40 sets", "QC 2.0/3.0/4.0; PD 3.0/PPS; PE 1.0/2.0").filter((s) => s.label !== "Load range"),
+    { label: "Load range", value: "0–30 V · 0–5 A · 0–65 W" },
+    { label: "Cable outlet", value: model.endsWith("L") ? "Front panel" : "Rear panel" },
+    { label: "Display", value: "7-inch TFT colour touchscreen · 800 × 480" },
+    { label: "Power consumption", value: "20 VA" },
+    { label: "Dimensions / weight", value: "310 × 275 × 135 mm · approx. 3.3 kg" },
+  ];
+  if (/^GTI6027/.test(model)) return [
+    ...baseCharger("4", "0–65 W", "14 steps", "40 sets", "QC 2.0/3.0/4.0; PD 3.0/PPS; PE 1.0/2.0").filter((s) => s.label !== "Load range"),
+    { label: "Load range", value: "0–30 V · 0–5 A · 0–65 W" },
+    { label: "Cable outlet", value: model.endsWith("L") ? "Front panel" : "Rear panel" },
+    { label: "Display", value: "7-inch TFT colour touchscreen · 800 × 480" },
+    { label: "Power consumption", value: "20 VA" },
+    { label: "Dimensions / weight", value: "310 × 275 × 135 mm · approx. 4.9 kg" },
+  ];
+  if (/^GTI6028/.test(model)) return [
+    ...baseCharger("4", "0–150 W", "35 steps", "120 sets", model.endsWith("H") ? "QC 2.0/3.0/4.0; PD 3.0/PPS; PE 1.0/2.0" : chargerProtocols),
+    { label: "Independent channel test", value: "Supported" },
+    { label: "Display", value: "7-inch TFT colour touchscreen · 800 × 480" },
+    { label: "Power consumption", value: "22 VA" },
+    { label: "Dimensions / weight", value: "310 × 275 × 135 mm · approx. 5.7 kg" },
+  ];
+  if (/^GTI6030/.test(model)) return [
+    ...baseCharger("4", "0–150 W", "35 steps", "120 sets", model.endsWith("H") ? "QC 2.0/3.0/4.0; PD 3.0/PPS; PE 1.0/2.0" : chargerProtocols),
+    { label: "Multi-port test", value: "Sequential and synchronous testing" },
+    { label: "Independent channel test", value: "Supported" },
+    { label: "Display", value: "7-inch TFT colour touchscreen · 800 × 480" },
+    { label: "Power input", value: "98–132 VAC or 195–264 VAC · 47–63 Hz" },
+  ];
+  if (/^GTI6031H/.test(model)) return [
+    ...baseCharger(model.includes("8×2") ? "8 × 2" : model.includes("4×2") ? "4 × 2" : "4", "0–240 W", model.includes("8×2") ? "200 steps" : "35 steps", model.includes("8×2") ? "Unlimited" : "120 sets"),
+    { label: "Multi-port test", value: "Sequential and synchronous testing" },
+    { label: "Built-in E-Marker", value: "Supported" },
+    { label: "Display", value: model.includes("4×2") || model.includes("8×2") ? "18.5-inch touchscreen" : "7-inch TFT colour touchscreen · 800 × 480" },
+  ];
+  if (/^GTI6131H/.test(model)) return [
+    ...baseCharger(model.includes("4×2") ? "4 × 2" : "4", "0–240 W", model.includes("4×2") ? "200 steps" : "35 steps", model.includes("4×2") ? "Unlimited" : "120 sets"),
+    { label: "AC input measurement accuracy", value: "Voltage/current/power/efficiency: ±(0.1% + 0.05% FS)" },
+    { label: "Standby power accuracy", value: "10 mW (0–2 W range)" },
+    { label: "AC measurement sockets", value: model.includes("4×2") ? "4-channel AC socket" : "AC input test" },
+  ];
+  if (model === "GTI6168") return [
+    ...baseCharger("4 × 2 × 2", "0–240 W", "200 steps", "Unlimited"),
+    { label: "AC input measurement accuracy", value: "Voltage/current/power/efficiency: ±(0.1% + 0.05% FS)" },
+    { label: "Workstation switching", value: "Left/right switching supported" },
+    { label: "Multi-port test", value: "Sequential/synchronous (synchronous option)" },
+    { label: "Display", value: "18.5-inch full-metal touchscreen" },
+    { label: "Power consumption", value: "28 VA" },
+    { label: "Dimensions", value: "430 × 370 × 140 mm" },
+  ];
+  if (/^GTI632/.test(model)) {
+    const supply = model === "GTI6321H" ? "0–20 V · 0–6 A · 0–100 W" : model === "GTI6322H" ? "0–30 V · 0–7 A · 0–150 W" : "0–50 V · 0–7 A · 0–240 W";
+    return bidirectional("1 × 4", supply, "56 steps", "120 sets");
+  }
+  if (/^GTI633/.test(model)) {
+    const supply = model.startsWith("GTI6331") ? "0–20 V · 0–6 A · 0–100 W" : model.startsWith("GTI6332") ? "0–30 V · 0–7 A · 0–150 W" : "0–50 V · 0–7 A · 0–240 W";
+    return [...bidirectional("4 × 4", supply, "200 steps", "Unlimited"), { label: "Bidirectional supply modules", value: "4" }];
+  }
+  if (/^GTI653/.test(model)) {
+    const supply = model === "GTI6531H" ? "0–20 V · 0–6 A · 0–100 W" : model === "GTI6532H" ? "0–30 V · 0–7 A · 0–150 W" : "0–50 V · 0–7 A · 0–240 W";
+    return [...bidirectional("2 battery + 2 bidirectional power", supply, "200 steps", "Unlimited"), { label: "Battery simulator", value: "0–20 V · 0–10 A · 0–100 W" }, { label: "Power consumption / weight", value: "28 VA · approx. 13.5 kg" }];
+  }
+  if (/^GTI663/.test(model)) {
+    const supply = model === "GTI6631H" ? "0–20 V · 0–6 A · 0–100 W" : model === "GTI6632H" ? "0–30 V · 0–7 A · 0–150 W" : "0–50 V · 0–7 A · 0–240 W";
+    return [...bidirectional("4 battery + 4 bidirectional power", supply, "200 steps", "Unlimited"), { label: "Battery simulator", value: "0–20 V · 0–10 A · 0–100 W" }, { label: "Power consumption / weight", value: "28 VA · approx. 29 kg" }];
+  }
+  if (model === "GTI6680") return [
+    { label: "Battery simulator modules", value: "4" },
+    { label: "Voltage / current / power", value: "0–20 V · 0–10 A · 0–100 W" },
+    { label: "Voltage accuracy / resolution", value: "±0.1% FS · 1 mV" },
+    { label: "Current accuracy / resolution", value: "±0.05% FS · 1 mA; 1 µA resolution listed" },
+    { label: "Power input", value: "98–132 VAC or 195–264 VAC · 47–63 Hz" },
+    { label: "Power consumption", value: "28 VA" },
+    { label: "Dimensions / weight", value: "455 × 445 × 110 mm · approx. 14.5 kg" },
+  ];
+  if (model === "GTS9881HP") return [
+    { label: "Fast-charge loads", value: "8 independent loads · up to 240 W each" },
+    { label: "Supported protocols", value: chargerProtocols },
+    { label: "Power meters / hipot testers", value: "8 high-precision power meters · 8 hipot testers" },
+    { label: "Programmable AC source", value: "2000 VA · 0–300 V" },
+    { label: "Test functions", value: "Functional and hipot test, high/low AC test, sequential multi-port test, power measurement" },
+    { label: "Reporting / integration", value: "Automatic test reports · MES connection supported" },
+    { label: "Fixture", value: "Hipot + functional test · left/right workstations" },
+  ];
+  return [];
+}
