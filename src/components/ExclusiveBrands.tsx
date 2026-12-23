@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Star, ArrowRight, BadgeCheck, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import micsigLogo from "@/assets/brands/micsig.png";
+import hsiLogo from "@/assets/brands/hsi.png";
 import dpBannerAsset from "@/assets/micsig-banners/dp.png.asset.json";
 import cp2100BannerAsset from "@/assets/micsig-banners/cp2100.png.asset.json";
 import acp1000BannerAsset from "@/assets/micsig-banners/acp1000.png.asset.json";
@@ -71,9 +72,9 @@ const ExclusiveBrands = () => {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
             <Star className="h-4 w-4" /> Exclusive Brands
           </div>
-          <h2 className="text-4xl font-bold mb-3">Exclusive Brand Introduction — Micsig</h2>
+          <h2 className="text-4xl font-bold mb-3">Exclusive Brand Introductions — Micsig &amp; HSI</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Isolated tablet oscilloscopes and probe technology from Shenzhen, introduced in India by UV Test Solutions
+            Specialist instruments for isolated measurement and fast-charging product test
           </p>
         </div>
 
@@ -200,6 +201,22 @@ const ExclusiveBrands = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="max-w-6xl mx-auto mt-10 rounded-2xl border border-primary/20 bg-card p-6 md:p-8 shadow-sm flex flex-col sm:flex-row sm:items-center gap-6">
+          <div className="h-20 w-36 shrink-0 rounded bg-white p-3 flex items-center justify-center">
+            <img src={hsiLogo} alt="HSI Hansheng Industrial logo" className="max-h-full max-w-full object-contain" />
+          </div>
+          <div className="flex-1">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-1">Fast-Charging Test Equipment</p>
+            <h3 className="text-2xl font-bold mb-2">HSI (Hansheng Industrial)</h3>
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+              Charger and power-bank testers, bidirectional supplies, battery simulators and configurable production test systems.
+            </p>
+          </div>
+          <Button asChild className="gap-2 shrink-0">
+            <Link to="/brands/hsi">Explore HSI <ArrowRight className="h-4 w-4" /></Link>
+          </Button>
         </div>
 
         {/* Below the carousel — CP2100 product video */}

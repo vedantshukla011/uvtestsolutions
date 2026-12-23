@@ -11,9 +11,9 @@ const Brands = () => {
     <div className="min-h-screen bg-background">
       <SEO
         title="Test & Measurement Brands in India | UV Test Solutions"
-        description="Explore Extech, Fluke, Keysight, Tektronix and more in India. Find test and measurement instruments and request current pricing from UV Test Solutions."
+        description="Explore HSI, Extech, Fluke, Keysight, Tektronix and other test and measurement brands in India. Find instruments and request current pricing from UV Test Solutions."
         canonical="/brands"
-        keywords="test and measurement brands India, Extech India, Extech instruments India, Extech meter price India, Extech multimeter, Extech clamp meter, Fluke India, Keysight India, Tektronix India, Yokogawa India, Weller India, Metrel India, HAKKO India, RIGOL India, SIGLENT India, Mitutoyo India, ITECH India, UNI-T India, test equipment supplier India"
+        keywords="test and measurement brands India, HSI Hansheng Industrial India, HSI fast charging tester, charger tester, power bank tester, Extech India, Extech instruments India, Extech meter price India, Extech multimeter, Extech clamp meter, Fluke India, Keysight India, Tektronix India, Yokogawa India, Weller India, Metrel India, HAKKO India, RIGOL India, SIGLENT India, Mitutoyo India, ITECH India, UNI-T India, test equipment supplier India"
         jsonLd={getBrandsIndexJsonLd(brands)}
       />
       <Header />

@@ -26,6 +26,7 @@ import vaisalaLogo from "@/assets/brands/vaisala.svg";
 import yokogawaLogo from "@/assets/brands/yokogawa.svg";
 import niLogo from "@/assets/brands/ni.svg";
 import micsigLogo from "@/assets/brands/micsig.png";
+import hsiLogo from "@/assets/brands/hsi.png";
 import { micsigProbeProducts } from "./micsigProducts";
 import wocenLogo from "@/assets/brands/wocen.png.asset.json";
 import wocenWb5000 from "@/assets/products/wocen/wb5000.jpg.asset.json";
@@ -217,6 +218,45 @@ export const brands: Brand[] = [
       { id: "DMM6500", title: "6½-Digit Bench DMM", desc: "Touchscreen bench multimeter with 15 measurement functions.", tags: ["6½ digit", "Touchscreen", "Graphing"] },
     ],
     products: tektronixDpoProducts,
+  },
+  {
+    slug: "hsi",
+    name: "HSI (Hansheng Industrial)",
+    logo: hsiLogo,
+    tagline: "Fast-charging testers and automated test systems for charger, power-bank and adapter production.",
+    origin: "China",
+    specialty: "Fast-charge protocol test, power testing and production ATE",
+    popularIn: "USB-C chargers, adapters, power banks, cables and multi-port products",
+    knownFor: "Multi-channel charging test and configurable production-line systems",
+    about: [
+      "HSI (Hansheng Industrial) manufactures fast-charging measurement instruments and automated test equipment for charger and energy-storage production.",
+      "Its range covers bench testers for voltage, current, ripple, protection and fast-charge protocols; multi-channel systems for parallel testing; bidirectional supplies and battery simulators; and configurable automated test equipment.",
+      "UV Test Solutions offers HSI equipment for product validation and production-line quality control. Contact us to match a model and channel configuration to your test requirements.",
+    ],
+    categories: [
+      { title: "Charger & Adapter Testers", desc: "Bench instruments for fast-charge protocol, output, ripple, protection and cable tests." },
+      { title: "Multi-Channel Testers", desc: "Synchronized multi-port testing for chargers, power banks and other products." },
+      { title: "AC Input & Power Testing", desc: "Test charging products under AC input and measure electrical performance." },
+      { title: "Bidirectional Supplies & Battery Simulators", desc: "Programmable charge/discharge and battery simulation for development and production." },
+      { title: "Automated Test Equipment", desc: "Configurable systems for charger and power-bank production lines, test reporting and integration." },
+    ],
+    models: [
+      { id: "GTI6024H", title: "Fast-Charging Comprehensive Tester", desc: "Compact 1×2-channel tester for PD charger and adapter development, protocol checks and output measurements.", tags: ["1×2 channels", "PD 3.2", "7-inch touch display"] },
+      { id: "GTI6026L / GTI6026B", title: "Entry-Level Charger Tester", desc: "Single-channel tester offered in two form factors for charger and adapter tests, with programmable load and fast-charge protocol support.", tags: ["Single channel", "Bench / alternate form", "Protocol test"] },
+      { id: "GTI6027L / GTI6027B", title: "Four-Channel Charger Tester", desc: "Tests up to four charger PCBAs or finished products in one setup with multi-protocol electronic loads and result reporting.", tags: ["4 channels", "30 V / 5 A", "65 W"] },
+      { id: "GTI6028H / GTI6028A", title: "High-Power Charger Tester", desc: "Four-channel tester for higher-power charger, adapter and power-strip testing, including ripple and protection checks.", tags: ["4 channels", "Up to 60 V", "Up to 150 W"] },
+      { id: "GTI6030H / GTI6030A", title: "Multi-Port Charger Tester", desc: "Comprehensive tester for charger and adapter lines with multi-port combinations, fast-charge protocols, OCP and short-circuit tests.", tags: ["4 channels", "Multi-port", "PD / QC / PPS"] },
+      { id: "GTI6031H", title: "Charger & Power-Bank Tester", desc: "Multi-protocol test platform for chargers and power banks with load, ripple, protection and cable checks.", tags: ["4 channels", "Up to 240 W", "E-Marker option"] },
+      { id: "GTI6031H-4×2 / GTI6031H-8×2", title: "Synchronized Multi-Port Tester", desc: "Four-by-two and eight-by-two channel configurations for synchronous testing of multi-port chargers and power products.", tags: ["Multi-port", "Synchronous test", "Production QC"] },
+      { id: "GTI6131H / GTI6131H-4×2", title: "AC-Input Charger Tester", desc: "Adds AC-input parameter testing to charger and power-bank validation, with multi-channel and synchronized configurations.", tags: ["AC input", "Charge testing", "Multi-channel"] },
+      { id: "GTI6168", title: "Left/Right Workstation Switching Tester", desc: "Integrates test and switching functions for left/right workstation production checks across multiple charger outputs.", tags: ["4×2 channels", "Workstation switching", "Production"] },
+      { id: "GTI6321H / GTI6322H / GTI6323H", title: "Bidirectional Power Supply", desc: "Programmable bidirectional supply family for charge/discharge testing and power evaluation.", tags: ["1-to-4 channel family", "Bidirectional", "Programmable"] },
+      { id: "GTI6331H / GTI6332H / GTI6333H", title: "Multi-Channel Bidirectional Supply", desc: "Four-by-four channel family for multi-port product testing with per-channel measurements and synchronized operation.", tags: ["4×4 channels", "Multi-port", "Bidirectional"] },
+      { id: "GTI6531H / GTI6532H / GTI6533H", title: "Bidirectional Supply & Battery Simulator", desc: "Combines programmable fast-charge loads and battery simulation for charger and power-bank test systems.", tags: ["Battery simulation", "Programmable loads", "ATE ready"] },
+      { id: "GTI6631H / GTI6632H / GTI6633H", title: "Multi-Battery Test System", desc: "System family combining battery simulators, fast-charge loads and supplies for multi-product production testing.", tags: ["Multi-battery", "Multi-channel", "System test"] },
+      { id: "GTI6680", title: "Battery Simulator", desc: "Programmable battery simulator for charge/discharge and battery-state test in charger and power-bank workflows.", tags: ["0–20 V", "0–10 A", "0–100 W"] },
+      { id: "GTS9881HP", title: "Fast-Charging ATE System", desc: "Configurable automated test system combining fast-charge loads, power measurement and safety test functions for production lines.", tags: ["ATE", "Protocol test", "Production line"] },
+    ],
   },
   {
     slug: "keithley",
