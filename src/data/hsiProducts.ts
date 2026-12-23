@@ -1,0 +1,43 @@
+import type { BrandProduct } from "./brandsData";
+
+const rows: Array<[string, string, string, number, string]> = [
+  ["GTI6024H", "Fast-Charging Comprehensive Tester", "Compact tester for PD charger and adapter development, protocol checks and output measurements.", 3, "Charger & Adapter Testers"],
+  ["GTI6026L", "Single-Channel Charger Tester", "Programmable-load tester for fast-charge protocol and output checks on chargers and adapters.", 4, "Charger & Adapter Testers"],
+  ["GTI6026B", "Single-Channel Charger Tester", "Alternate form factor in the GTI6026 family for fast-charge protocol and output checks.", 4, "Charger & Adapter Testers"],
+  ["GTI6027L", "Four-Channel Charger Tester", "Tests up to four charger boards or finished products with multi-protocol electronic loads.", 5, "Multi-Channel Testers"],
+  ["GTI6027B", "Four-Channel Charger Tester", "Alternate form factor in the GTI6027 family for parallel charger and adapter testing.", 5, "Multi-Channel Testers"],
+  ["GTI6028H", "High-Power Charger Tester", "Four-channel platform for higher-power chargers and adapters, with ripple and protection checks.", 6, "Multi-Channel Testers"],
+  ["GTI6028A", "High-Power Charger Tester with AC Input", "Four-channel charger testing with AC-input measurement and output performance checks.", 7, "AC Input & Power Testing"],
+  ["GTI6030H", "Multi-Port Charger Tester", "Tests charger ports and fast-charge protocols with output, over-current and short-circuit checks.", 8, "Multi-Channel Testers"],
+  ["GTI6030A", "Multi-Port Charger Tester with AC Input", "Multi-port charger testing combined with AC-input measurement and protection checks.", 9, "AC Input & Power Testing"],
+  ["GTI6031H", "Charger and Power-Bank Tester", "Multi-protocol platform for chargers and power banks with load, ripple, protection and cable checks.", 10, "Charger & Adapter Testers"],
+  ["GTI6031H-4×2", "Synchronized Multi-Port Tester", "Four-by-two channel configuration for synchronized testing of multi-port chargers and power products.", 11, "Multi-Channel Testers"],
+  ["GTI6131H", "AC-Input Charger Tester", "Adds AC-input parameter testing to charger and power-bank validation workflows.", 12, "AC Input & Power Testing"],
+  ["GTI6031H-8×2", "Synchronized Multi-Port Tester", "Eight-by-two channel configuration for synchronized production testing of multi-port products.", 13, "Multi-Channel Testers"],
+  ["GTI6131H-4×2", "Synchronized AC-Input Charger Tester", "Combines AC-input testing with synchronized multi-channel charger evaluation.", 14, "AC Input & Power Testing"],
+  ["GTI6168", "Workstation Switching Tester", "Left/right workstation switching and multi-output testing for charger production checks.", 15, "Multi-Channel Testers"],
+  ["GTI6321H", "Bidirectional Power Supply", "Programmable bidirectional supply for charge/discharge testing and power evaluation.", 16, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6322H", "Bidirectional Power Supply", "Higher-capacity model in the GTI6321H/6322H/6323H bidirectional supply family.", 16, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6323H", "Bidirectional Power Supply", "Model in the GTI6321H/6322H/6323H family for programmable charge and discharge testing.", 16, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6331H-4×4", "Four-by-Four Bidirectional Supply", "Multi-channel bidirectional supply family for synchronized multi-port product testing.", 17, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6332H-4×4", "Four-by-Four Bidirectional Supply", "Four-by-four channel configuration for multi-port power testing and evaluation.", 17, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6333H-4×4", "Four-by-Four Bidirectional Supply", "Four-by-four channel model for synchronized bidirectional power testing.", 17, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6531H", "Bidirectional Supply and Battery Simulator", "Combines programmable fast-charge loads and battery simulation for charger and power-bank test systems.", 18, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6532H", "Bidirectional Supply and Battery Simulator", "System configuration for battery simulation and fast-charge load testing.", 18, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6533H", "Bidirectional Supply and Battery Simulator", "Model in the GTI6531H/6532H/6533H family for integrated battery and charger testing.", 18, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6631H", "Multi-Battery Test System", "Combines battery simulators, fast-charge loads and supplies for multi-product testing.", 19, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6632H", "Multi-Battery Test System", "Multi-channel system configuration for battery simulation and fast-charge product testing.", 19, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6633H", "Multi-Battery Test System", "Model in the GTI6631H/6632H/6633H family for production test system integration.", 19, "Bidirectional Supplies & Battery Simulators"],
+  ["GTI6680", "Battery Simulator", "Programmable battery simulator for charge/discharge and battery-state testing.", 20, "Bidirectional Supplies & Battery Simulators"],
+  ["GTS9881HP", "Fast-Charging Automated Test System", "Configurable production system combining fast-charge loads, power measurement and safety testing.", 22, "Automated Test Equipment"],
+];
+
+export const hsiProducts: BrandProduct[] = rows.map(([model, name, description, page, category]) => ({
+  model,
+  slug: model.toLowerCase().replaceAll("×", "x"),
+  name,
+  category,
+  description,
+  image: `/images/hsi/catalog-page-${page}.jpg`,
+  priceNote: "Contact UV Test Solutions for configuration and pricing.",
+}));

@@ -311,14 +311,14 @@ const BrandDetail = () => {
                       <div className="flex items-center justify-between border-t border-border pt-3">
                         <div>
                           <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                            {brand.slug === "tektronix" ? "India pricing" : "Price (Excl. GST)"}
+                            {brand.slug === "tektronix" ? "India pricing" : p.priceInr !== undefined || p.price !== undefined ? "Price (Excl. GST)" : "Price"}
                           </div>
                           <div className="text-base font-bold text-primary">
                             {p.priceCurrency === "USD" && p.price !== undefined
                               ? `US $${p.price.toLocaleString("en-US")}`
                               : p.priceInr !== undefined
                                 ? `₹${p.priceInr.toLocaleString("en-IN")}`
-                                : "Request India price"}
+                                : "Request a quote"}
                           </div>
                           {brand.slug === "tektronix" && <div className="mt-1 max-w-[170px] text-[10px] leading-snug text-muted-foreground">{p.priceNote}</div>}
                         </div>
