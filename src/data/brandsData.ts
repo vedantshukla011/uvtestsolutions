@@ -914,6 +914,7 @@ export const brands: Brand[] = [
         name: "Driver Testing Machine",
         category: "Driver Testing Machines",
         description: "Measures AC and DC electrical parameters, THD and efficiency. Supports up to 55th-order harmonics, pass/fail testing for 25 saved models, USB data logging and PC software. AC input: 5–500 V; DC: 2–200 V; current: 10 mA–2 A (10 A range available).",
+        priceInr: 82000,
         image: "/images/embuilt/dtm-1.jpg",
         brochureUrl: "/brochures/embuilt-dtm-1-brochure.pdf",
       },
