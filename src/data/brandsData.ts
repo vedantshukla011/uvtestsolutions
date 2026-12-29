@@ -546,13 +546,6 @@ export const brands: Brand[] = [
       { title: "Thermal Cameras", desc: "UTi series compact thermal imagers." },
       { title: "Oscilloscopes", desc: "UPO/UTD series digital storage oscilloscopes." },
     ],
-    models: [
-      { id: "UT61E+", title: "22000-count True-RMS DMM", desc: "High-resolution handheld multimeter with USB logging.", tags: ["22000 count", "True RMS", "USB"] },
-      { id: "UT210E", title: "Mini AC/DC Clamp Meter", desc: "Pocket True-RMS clamp meter with NCV.", tags: ["AC/DC", "True RMS", "Pocket"] },
-      { id: "UT501B", title: "Insulation Tester", desc: "Handheld 1 kV insulation resistance tester.", tags: ["1 kV", "Insulation", "Continuity"] },
-      { id: "UTi260B", title: "Pocket Thermal Camera", desc: "Compact 256×192 thermal imager for electrical inspection.", tags: ["256×192", "Pocket", "USB-C"] },
-      { id: "UPO1102CS", title: "100 MHz Digital Oscilloscope", desc: "2-channel 1 GSa/s DSO with 8-inch display.", tags: ["100 MHz", "1 GSa/s", "8-inch LCD"] },
-    ],
     products: [
       { model: 'UTD2102CEX+', category: "Oscilloscopes", description: 'Digital Storage Oscilloscope - 100 MHz, 2 Channel', priceInr: 21609, image: 'https://images.toolworld.in/product/1642706455.png' },
       { model: 'UTD2202CEX+', category: "Oscilloscopes", description: 'Digital Storage Oscilloscope - 200 MHz, 2 Channel', priceInr: 30297, image: 'https://images.toolworld.in/product/1641670560.jpg' },
