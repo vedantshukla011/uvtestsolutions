@@ -68,6 +68,7 @@ export interface BrandProduct {
   stockQty?: number;
   datasheetUrl?: string;
   officialPriceUrl?: string;
+  brochureUrl?: string;
   image: string;
   slug?: string;
   technicalSpecs?: Array<{ label: string; value: string }>;
@@ -907,12 +908,15 @@ export const brands: Brand[] = [
       { title: "Production Test Setups", desc: "Automated setups for production-line validation." },
       { title: "R&D Test Solutions", desc: "Configurable test platforms for design labs." },
     ],
-    models: [
-      { id: "EMB-DTM", title: "Driver Testing Machine", desc: "Standard driver testing machine for motor and gate driver validation.", tags: ["Driver Test", "Made in India", "Bench"] },
-      { id: "EMB-MDT", title: "Motor Driver Test System", desc: "Configurable test system for motor driver boards.", tags: ["Motor Driver", "Test System", "Configurable"] },
-      { id: "EMB-EOL", title: "End-of-Line Test Rig", desc: "Production-line driver validation rig.", tags: ["EOL", "Production", "Automated"] },
-      { id: "EMB-CUST", title: "Custom Test Rig", desc: "Application-specific driver test setup.", tags: ["Custom", "Turnkey", "Application"] },
-      { id: "EMB-RND", title: "R&D Driver Test Platform", desc: "Flexible platform for driver R&D labs.", tags: ["R&D", "Flexible", "Lab"] },
+    products: [
+      {
+        model: "DTM-1",
+        name: "Driver Testing Machine",
+        category: "Driver Testing Machines",
+        description: "Measures AC and DC electrical parameters, THD and efficiency. Supports up to 55th-order harmonics, pass/fail testing for 25 saved models, USB data logging and PC software. AC input: 5–500 V; DC: 2–200 V; current: 10 mA–2 A (10 A range available).",
+        image: "/images/embuilt/dtm-1.jpg",
+        brochureUrl: "/brochures/embuilt-dtm-1-brochure.pdf",
+      },
     ],
   },
   {

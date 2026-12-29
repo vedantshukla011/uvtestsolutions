@@ -12,7 +12,7 @@ import {
   getRelatedCategoryLinks,
   getRelatedBrands,
 } from "@/lib/brandSeo";
-import { ArrowLeft, Mail, Package } from "lucide-react";
+import { ArrowLeft, Download, Mail, Package } from "lucide-react";
 
 const BrandDetail = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -273,11 +273,11 @@ const BrandDetail = () => {
           <section className="py-16 bg-muted/20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               <SectionHead
-                title={brand.slug === "rigol" ? "RIGOL DHO800 Series Models" : `${brand.name.split(" ")[0]} Products & Indicative Pricing`}
-                count={`${brand.products.length} ${brand.slug === "rigol" ? "MODELS" : "PRODUCTS"}`}
+                title={brand.slug === "rigol" ? "RIGOL DHO800 Series Models" : brand.slug === "embuilt" ? "EMBUILT Product" : `${brand.name.split(" ")[0]} Products & Indicative Pricing`}
+                count={`${brand.products.length} ${brand.slug === "rigol" ? "MODELS" : brand.slug === "embuilt" && brand.products.length === 1 ? "PRODUCT" : "PRODUCTS"}`}
               />
               <p className="text-sm text-muted-foreground mb-6 -mt-2">
-                {brand.slug === "tektronix" ? "Tektronix’s public pages do not show India list prices for these configurations. Contact us for an India quote. Stock shown is available for next-day delivery." : brand.slug === "rigol" ? "Current and original prices are shown as listed. Confirm price and availability when requesting a quote." : `Prices are indicative in INR (ex-works, exclusive of GST). ${brand.slug === "micsig" ? "Micsig probes are in stock within 2–4 weeks. Contact us for a confirmed quote and delivery date." : "Contact us for the latest quote, applicable discounts and lead time."}`}
+                {brand.slug === "tektronix" ? "Tektronix’s public pages do not show India list prices for these configurations. Contact us for an India quote. Stock shown is available for next-day delivery." : brand.slug === "rigol" ? "Current and original prices are shown as listed. Confirm price and availability when requesting a quote." : brand.slug === "embuilt" ? "See the DTM-1 product brochure for complete product information and specifications." : `Prices are indicative in INR (ex-works, exclusive of GST). ${brand.slug === "micsig" ? "Micsig probes are in stock within 2–4 weeks. Contact us for a confirmed quote and delivery date." : "Contact us for the latest quote, applicable discounts and lead time."}`}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {brand.products.map((p) => (
@@ -328,6 +328,7 @@ const BrandDetail = () => {
                           <Button asChild size="sm" variant={p.slug ? "default" : "outline"}>
                             <Link to="/contact">Quote</Link>
                           </Button>
+                          {p.brochureUrl && <Button asChild size="sm" variant="outline"><a href={p.brochureUrl} download><Download className="mr-1 h-4 w-4" /> Brochure</a></Button>}
                         </div>
                       </div>
                     </div>
