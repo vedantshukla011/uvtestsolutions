@@ -61,6 +61,7 @@ export interface BrandProduct {
   category: string;
   description: string;
   priceInr?: number;
+  mrpInr?: number;
   price?: number;
   priceCurrency?: "INR" | "USD";
   priceNote?: string;
@@ -484,12 +485,43 @@ export const brands: Brand[] = [
       { title: "DC Power Supplies", desc: "DP700/800/900 programmable linear DC PSUs." },
       { title: "DC Electronic Loads", desc: "DL3000 series DC electronic loads." },
     ],
-    models: [
-      { id: "DHO814", title: "100 MHz 12-bit Oscilloscope", desc: "Ultra-thin scope with 12-bit ADC and 7-inch touch display.", tags: ["100 MHz", "12-bit", "Touch"] },
-      { id: "MSO5074", title: "70 MHz Mixed Signal Scope", desc: "4-analog + 16-digital channel MSO with 100 Mpts memory.", tags: ["70 MHz", "MSO", "100 Mpts"] },
-      { id: "DG812", title: "10 MHz Arbitrary Waveform Generator", desc: "2-channel AWG with 16-bit vertical resolution.", tags: ["10 MHz", "2 channel", "16-bit"] },
-      { id: "DSA815-TG", title: "1.5 GHz Spectrum Analyzer", desc: "Compact 1.5 GHz analyzer with tracking generator.", tags: ["1.5 GHz", "TG", "EMI option"] },
-      { id: "DP832", title: "Triple Output DC PSU", desc: "195 W programmable linear triple-output supply.", tags: ["3 channel", "195 W", "Linear"] },
+    products: [
+      {
+        model: "DHO814",
+        name: "DHO814 12-bit Digital Oscilloscope",
+        category: "DHO800 Series Oscilloscopes",
+        description: "100 MHz bandwidth, 1.25 GSa/s sample rate and four analog channels. Includes a 12-bit high-resolution display and three-year warranty.",
+        priceInr: 66740,
+        mrpInr: 71508,
+        image: "https://www.salicontech.co.in/wp-content/uploads/2023/09/DHO814-500x500-1.jpg",
+      },
+      {
+        model: "DHO812",
+        name: "DHO812 12-bit Digital Oscilloscope",
+        category: "DHO800 Series Oscilloscopes",
+        description: "100 MHz bandwidth, 1.25 GSa/s sample rate and two analog channels. Includes a 12-bit high-resolution display and three-year warranty.",
+        priceInr: 54350,
+        mrpInr: 58233,
+        image: "https://www.salicontech.co.in/wp-content/uploads/2023/09/DHO812-500x500-1.jpg",
+      },
+      {
+        model: "DHO804",
+        name: "DHO804 12-bit Digital Oscilloscope",
+        category: "DHO800 Series Oscilloscopes",
+        description: "70 MHz bandwidth, 1.25 GSa/s sample rate and four analog channels. Includes a 12-bit high-resolution display and three-year warranty.",
+        priceInr: 54350,
+        mrpInr: 58233,
+        image: "https://www.salicontech.co.in/wp-content/uploads/2023/09/DHO804-500x500-1.jpg",
+      },
+      {
+        model: "DHO802",
+        name: "DHO802 12-bit Digital Oscilloscope",
+        category: "DHO800 Series Oscilloscopes",
+        description: "70 MHz bandwidth, 1.25 GSa/s sample rate and two analog channels. Includes a 12-bit high-resolution display and three-year warranty.",
+        priceInr: 46916,
+        mrpInr: 50268,
+        image: "https://www.salicontech.co.in/wp-content/uploads/2023/09/DHO802-500x500-1.jpg",
+      },
     ],
   },
   {

@@ -273,11 +273,11 @@ const BrandDetail = () => {
           <section className="py-16 bg-muted/20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
               <SectionHead
-                title={`${brand.name.split(" ")[0]} Products & Indicative Pricing`}
-                count={`${brand.products.length} PRODUCTS`}
+                title={brand.slug === "rigol" ? "RIGOL DHO800 Series Models" : `${brand.name.split(" ")[0]} Products & Indicative Pricing`}
+                count={`${brand.products.length} ${brand.slug === "rigol" ? "MODELS" : "PRODUCTS"}`}
               />
               <p className="text-sm text-muted-foreground mb-6 -mt-2">
-                {brand.slug === "tektronix" ? "Tektronix’s public pages do not show India list prices for these configurations. Contact us for an India quote. Stock shown is available for next-day delivery." : `Prices are indicative in INR (ex-works, exclusive of GST). ${brand.slug === "micsig" ? "Micsig probes are in stock within 2–4 weeks. Contact us for a confirmed quote and delivery date." : "Contact us for the latest quote, applicable discounts and lead time."}`}
+                {brand.slug === "tektronix" ? "Tektronix’s public pages do not show India list prices for these configurations. Contact us for an India quote. Stock shown is available for next-day delivery." : brand.slug === "rigol" ? "Current and original prices are shown as listed. Confirm price and availability when requesting a quote." : `Prices are indicative in INR (ex-works, exclusive of GST). ${brand.slug === "micsig" ? "Micsig probes are in stock within 2–4 weeks. Contact us for a confirmed quote and delivery date." : "Contact us for the latest quote, applicable discounts and lead time."}`}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {brand.products.map((p) => (
@@ -311,8 +311,9 @@ const BrandDetail = () => {
                       <div className="flex items-center justify-between border-t border-border pt-3">
                         <div>
                           <div className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                            {brand.slug === "tektronix" ? "India pricing" : p.priceInr !== undefined || p.price !== undefined ? "Price (Excl. GST)" : "Price"}
+                            {brand.slug === "tektronix" ? "India pricing" : brand.slug === "rigol" ? "Current price" : p.priceInr !== undefined || p.price !== undefined ? "Price (Excl. GST)" : "Price"}
                           </div>
+                          {p.mrpInr !== undefined && <div className="text-xs text-muted-foreground line-through">₹{p.mrpInr.toLocaleString("en-IN")}</div>}
                           <div className="text-base font-bold text-primary">
                             {p.priceCurrency === "USD" && p.price !== undefined
                               ? `US $${p.price.toLocaleString("en-US")}`
