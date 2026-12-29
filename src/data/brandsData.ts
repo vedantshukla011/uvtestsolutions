@@ -117,14 +117,6 @@ export const brands: Brand[] = [
       { title: "Optical-Fibre Isolated Probes", desc: "Fibre-optic isolation systems for high-voltage, floating measurements." },
       { title: "Handheld & Automotive Scopes", desc: "Portable and automotive-diagnostic oscilloscopes for field service." },
     ],
-    models: [
-      { id: "TO1104", title: "4-Channel Tablet Oscilloscope", desc: "100 MHz, 4 fully isolated channels with an 8-inch multi-touch screen and built-in battery for safe floating measurements.", tags: ["100 MHz", "4 isolated ch", "Battery powered"] },
-      { id: "TO2104", title: "High-Bandwidth Tablet Oscilloscope", desc: "200 MHz tablet oscilloscope with isolated channels and touch operation for power-electronics debugging.", tags: ["200 MHz", "Isolated ch", "Touch screen"] },
-      { id: "TO3000 Series", title: "12-Bit High-Resolution Tablet Oscilloscope", desc: "12-bit high-resolution tablet oscilloscopes for low-level signal detail in power and semiconductor testing.", tags: ["12-bit", "High resolution", "Isolated"] },
-      { id: "STO1104C Plus", title: "Bench Oscilloscope", desc: "Compact bench oscilloscope with large display and deep memory for education and production test.", tags: ["100 MHz", "Bench", "Deep memory"] },
-      { id: "HDP2700", title: "High-Voltage Differential Probe", desc: "Differential probe for safe high-voltage measurements on buses, IGBTs and floating circuits.", tags: ["High voltage", "Differential", "IGBT/bus"] },
-      { id: "CP5030A", title: "AC/DC Current Probe", desc: "AC/DC current probe for inverter, motor-drive and power-supply current waveforms.", tags: ["AC/DC", "30 A", "50 MHz"] },
-    ],
     products: micsigProbeProducts,
   },
   {
